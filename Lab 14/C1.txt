@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+int main() {
+    int n, i, j, count = 0;
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    int a[n], freq[n];
+    printf("Enter %d numbers:\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        freq[i] = -1; // Initialize frequency aay
+    }
+
+    // Counting duplicates
+    for(i = 0; i < n; i++) {
+        int c = 1;
+        if (freq[i] != 0) {
+            for(j = i + 1; j < n; j++) {
+                if(a[i] == a[j]) {
+                    c++;
+                    freq[j] = 0; // Mark duplicate elements as counted
+                }
+            }
+            if(c > 1) {
+                freq[i] = c;
+                count++;
+            }
+        }
+    }
+
+    printf("Total duplicate elements: %d\n", count);
+
+    return 0;
+}
